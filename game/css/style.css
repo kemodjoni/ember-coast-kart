@@ -1,0 +1,95 @@
+/* Ember Coast Kart — HUD and page chrome. The race itself is canvas-drawn. */
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; min-height: 100%;
+  background: #123a44 radial-gradient(1200px 700px at 50% 0%, #1d5a63, #0c2a33);
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  color: #fff7e8;
+}
+#stage {
+  position: relative; width: min(1280px, 100vw); aspect-ratio: 16 / 9;
+  margin: 0 auto; overflow: hidden; background: #0e4a56;
+  box-shadow: 0 18px 60px rgba(0,0,0,.45);
+}
+#game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#hud { position: absolute; inset: 0; pointer-events: none; }
+.panel {
+  position: absolute; border-radius: 14px;
+  background: rgba(18, 38, 44, .78);
+  border: 2px solid rgba(255, 214, 150, .55);
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  backdrop-filter: blur(3px);
+}
+#positionBox { left: 18px; top: 16px; padding: 8px 16px 10px; text-align: center; }
+#position { font-size: 44px; font-weight: 900; line-height: 1; color: #ffd166; text-shadow: 0 3px 0 #9c4a12; }
+#positionOf { display: block; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; opacity: .9; }
+#lapBox { right: 18px; top: 16px; padding: 10px 16px; text-align: right; min-width: 168px; }
+#lap { font-size: 30px; font-weight: 900; letter-spacing: .04em; }
+#raceTime { font-size: 20px; font-variant-numeric: tabular-nums; color: #aef3e2; }
+#bestLap { font-size: 13px; opacity: .85; font-variant-numeric: tabular-nums; }
+#itemBox {
+  left: 18px; bottom: 64px; padding: 10px 14px; display: flex; gap: 12px;
+  align-items: center; min-width: 270px; pointer-events: auto; cursor: pointer;
+}
+#itemIcon {
+  width: 54px; height: 54px; border-radius: 12px; display: grid; place-items: center;
+  font-size: 32px; background: linear-gradient(145deg, #ffe3a3, #ff9f5a);
+  border: 2px solid #fff3d6;
+}
+#itemName { font-size: 20px; font-weight: 800; }
+#itemHint { font-size: 13px; opacity: .88; }
+kbd {
+  margin-left: auto; padding: 3px 9px; border-radius: 7px; background: #fff7e8;
+  color: #17323a; font-weight: 900; box-shadow: 0 3px 0 #b98d54;
+}
+#minimap {
+  position: absolute; right: 18px; bottom: 64px; border-radius: 14px;
+  background: rgba(10, 45, 54, .72); border: 2px solid rgba(255,214,150,.5);
+}
+#speedBox { right: 252px; bottom: 64px; padding: 8px 14px; text-align: center; width: 132px; }
+#speed { font-size: 34px; font-weight: 900; font-variant-numeric: tabular-nums; }
+#speedBox small { margin-left: 4px; opacity: .85; }
+#driftMeter { height: 10px; border-radius: 99px; background: rgba(255,255,255,.22); overflow: hidden; margin-top: 4px; }
+#driftFill { height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg,#57ccff,#ffd166,#ff5d47); transition: width .06s linear; }
+#driftLabel { font-size: 11px; letter-spacing: .22em; margin-top: 3px; opacity: .9; }
+#standings { left: 18px; top: 118px; padding: 9px 13px; font-size: 14px; line-height: 1.45; min-width: 150px; }
+#standings b { color: #ffd166; }
+#standings .me { color: #8ff5d2; font-weight: 900; }
+#controls {
+  left: 50%; bottom: 12px; transform: translateX(-50%); padding: 7px 16px;
+  font-size: 13.5px; white-space: nowrap; border-radius: 99px;
+}
+#toast {
+  position: absolute; left: 50%; top: 86px; transform: translateX(-50%);
+  padding: 9px 20px; border-radius: 99px; font-size: 21px; font-weight: 900;
+  background: rgba(255, 209, 102, .94); color: #5b2b08; opacity: 0;
+  transition: opacity .18s ease; box-shadow: 0 8px 22px rgba(0,0,0,.3); white-space: nowrap;
+}
+#bigMessage {
+  position: absolute; left: 50%; top: 38%; transform: translate(-50%,-50%);
+  font-size: 92px; font-weight: 1000; letter-spacing: .02em; color: #fff7e8;
+  text-shadow: 0 6px 0 #c7511f, 0 12px 34px rgba(0,0,0,.5); text-align: center;
+}
+#titleCard {
+  left: 50%; top: 18px; transform: translateX(-50%); padding: 12px 26px 14px;
+  text-align: center; pointer-events: auto; max-width: 700px;
+}
+#titleCard h1 {
+  margin: 0; font-size: 38px; letter-spacing: .03em; font-weight: 1000;
+  color: #ffd166; text-shadow: 0 4px 0 #c7511f, 0 8px 24px rgba(0,0,0,.45);
+}
+#titleCard p { margin: 6px 0 12px; font-size: 16px; }
+button {
+  pointer-events: auto; cursor: pointer; border: 0; border-radius: 99px;
+  padding: 11px 26px; font-size: 18px; font-weight: 900; color: #4a2405;
+  background: linear-gradient(180deg, #ffe29a, #ffb347); box-shadow: 0 5px 0 #b45f16;
+}
+button:hover { filter: brightness(1.06); }
+button:active { transform: translateY(3px); box-shadow: 0 2px 0 #b45f16; }
+#soundButton { margin-left: 10px; background: linear-gradient(180deg,#b8f1e2,#62cdb2); box-shadow: 0 5px 0 #2b7d68; color:#07332a; }
+.legend { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.chip { padding: 4px 11px; border-radius: 99px; font-size: 13px; font-weight: 800; background: rgba(255,255,255,.16); }
+#results { left: 50%; top: 50%; transform: translate(-50%,-50%); padding: 22px 36px; text-align: center; pointer-events: auto; }
+#results h2 { margin: 0 0 10px; font-size: 40px; color: #ffd166; }
+#results ol { text-align: left; font-size: 19px; line-height: 1.55; margin: 0 0 16px; }
+.hidden { display: none !important; }
