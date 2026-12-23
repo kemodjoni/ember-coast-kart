@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Coast Kart — Sunset Sprint</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Ember Coast Kart game canvas"></canvas>
+
+  <section id="hud" aria-live="polite">
+    <div id="positionBox" class="panel">
+      <span id="position">8th</span>
+      <span id="positionOf">of 8</span>
+    </div>
+
+    <div id="lapBox" class="panel">
+      <div id="lap">LAP 1/3</div>
+      <div id="raceTime">0:00.0</div>
+      <div id="bestLap">Best —</div>
+    </div>
+
+    <div id="itemBox" class="panel" title="Use item">
+      <div id="itemIcon">?</div>
+      <div>
+        <div id="itemName">No item</div>
+        <div id="itemHint">Drive through a spice crate</div>
+      </div>
+      <kbd>E</kbd>
+    </div>
+
+    <canvas id="minimap" width="220" height="150" aria-label="Track minimap"></canvas>
+
+    <div id="speedBox" class="panel">
+      <span id="speed">0</span><small>km/h</small>
+      <div id="driftMeter"><div id="driftFill"></div></div>
+      <div id="driftLabel">DRIFT</div>
+    </div>
+
+    <div id="toast"></div>
+    <div id="bigMessage"></div>
+
+    <div id="standings" class="panel"></div>
+
+    <div id="controls" class="panel">
+      <b>W A S D / Arrows</b> drive &nbsp;·&nbsp; <b>Shift</b> drift, release for boost &nbsp;·&nbsp;
+      <b>E / Space</b> item &nbsp;·&nbsp; <b>Mouse hold</b> steer &nbsp;·&nbsp; <b>R</b> reset &nbsp;·&nbsp; <b>M</b> mute
+    </div>
+
+    <div id="titleCard" class="panel">
+      <h1>EMBER COAST KART</h1>
+      <p>Sunset Sprint · 8 karts · 3 laps · one bamboo-bridge shortcut</p>
+      <button id="startButton" type="button">Start race</button>
+      <button id="soundButton" type="button">Sound: on</button>
+      <p class="legend">
+        <span class="chip chili">🌶 Chili = boost</span>
+        <span class="chip shield">⭐ Starfruit = shield</span>
+        <span class="chip durian">🟢 Durian = drop hazard</span>
+        <span class="chip gust">🌬 Monsoon = slow leaders</span>
+      </p>
+    </div>
+
+    <div id="results" class="panel hidden">
+      <h2 id="resultTitle">Finish!</h2>
+      <ol id="resultList"></ol>
+      <button id="againButton" type="button">Race again</button>
+    </div>
+  </section>
+</main>
+
+<script src="js/track.js"></script>
+<script src="js/karts.js"></script>
+<script src="js/items.js"></script>
+<script src="js/input.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/render.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
